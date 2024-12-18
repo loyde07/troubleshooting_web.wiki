@@ -136,18 +136,5 @@ links http://blog.woodytoys.lab :
 ![Capture d'écran 2024-12-18 224336](https://github.com/user-attachments/assets/601407d0-ffbd-4853-be10-ccd4a7f63c9e)
 
 
-### PS :  Configuration en début de troubleshooting : 
-
-mkdir /etc/apache2/mods-enabled
-
-mkdir /etc/apache2/sites-enabled
-
-a2enmod mpm_prefork
-
-a2enmod authz_core
-
-a2enmod dir
-
-a2enmod mime
 
 
