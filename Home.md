@@ -139,10 +139,15 @@ links http://blog.woodytoys.lab :
 ### PS :  Configuration en début de troubleshooting : 
 
 mkdir /etc/apache2/mods-enabled
+
 mkdir /etc/apache2/sites-enabled
+
 a2enmod mpm_prefork
+
 a2enmod authz_core
+
 a2enmod dir
+
 a2enmod mime
 
 
