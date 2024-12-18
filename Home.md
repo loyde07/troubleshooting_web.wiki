@@ -65,9 +65,10 @@ Pour faire une deuxième vérification, on utilise la commande "netstat -nltp" p
 
 On a deux solutions face à cela : 
 
-- soit on change le numéro de port (on le change au niveau du virtualHost tout en haut) dans le fichier /etc/apache2/sites-enabled/blog-woodytoys-lab.conf : 
+- Changer le numéro de port (on le change au niveau du virtualHost tout en haut) dans le fichier /etc/apache2/sites-enabled/blog-woodytoys-lab.conf : 
 ![Capture d'écran 2024-12-18 210041](https://github.com/user-attachments/assets/3dad2b3e-6abc-480b-a940-7f9ccd29b87f)
-- soit on laisse le port ainsi et depuis le client on affiche le site de cette façon
+ou 
+- Laisser le port ainsi et depuis le client on affiche le site de cette façon
 links http://blog.woodytoys.lab:8000, en rajoutant le numéro de port à la fin 
 
 Peu importe le choix, le résultat sera le même : 
@@ -82,12 +83,66 @@ Peu importe le choix, le résultat sera le même :
 
 ## Situation 2 : 
 
-
-
 ### Identification de l'erreur 
+
+La requête faite par le client via la commande "links" pour afficher le site www.woodytoys.lab est rejetée: 
+- links http://www.woodytoys.lab : 
+![Capture d'écran 2024-12-18 222137](https://github.com/user-attachments/assets/fbca8069-697f-437c-992f-9cb0b2526770)
+
+
+En revanche, la rêquete pour le site blog.woodytoys.lab fonctionne : 
+- links http://blog.woodytoys.lab : 
+![Capture d'écran 2024-12-18 224336](https://github.com/user-attachments/assets/ef430390-2f55-4753-b78e-6611deddfbf0)
+
+
 
 ### Collecte des symptômes 
 
+Lorsque l'on analyse le serveur web en tapant les commandes netstat -nltp apache2ctl -S, celles -ci montrent que l'utilisation du port et la configuration n'ont rien d'inhabituel.
+![Capture d'écran 2024-12-18 222919](https://github.com/user-attachments/assets/0c0770b7-aeea-4dba-be31-c3a91a7f781d)
+![Capture d'écran 2024-12-18 231115](https://github.com/user-attachments/assets/38b03806-a621-4670-95ee-b80e18ce865e)
+
+A l'aide d'une capture WireShark de la page [www.woodytoys.lab], on voit que la demande a bien été reçu par le serveur. En revanche le serveur renvoi "404 Not Found"
+![Capture d'écran 2024-12-18 222544](https://github.com/user-attachments/assets/d1e8195d-a14e-426d-af6a-8eddb13a20c6)
+![Capture d'écran 2024-12-18 222638](https://github.com/user-attachments/assets/2338bf64-5b96-4ffa-822f-145336d7dcd3)
+=> L'erreur "404 Not Found" sous-entend que le serveur web est accessible et a bien reçu la requête, mais qu’il n’a pas trouvé la ressource demandée à l’adresse indiquée.
+
 ### Description du problème
 
+Dû à l'erreur "404 Not Found" on comprend que surement dans la configuration de base de la page www, le serveur ne cherche pas au bon endroit ou alors qu'il ne trouve pas ce qu'il cherche
+On va analyser en entrant dans le fichier de configuration du www-woodytoys-lab.conf via à la commande "nano" (nano www-woodytoys-lab.conf) 
+
+![Capture d'écran 2024-12-18 223329](https://github.com/user-attachments/assets/bd1d0e3e-d34e-4e5c-b440-c809da51dac8)
+
+=> On remarque donc une ligne de commande dans lequel DirectoryIndex à été configuré sur home.html
+
+( Lorsque l'on va dans le répertoire /var/www/html/www via la commande "ls", on remarque ce fichier n'existe pas, il n'y a que index.html On comprend donc que "home.html" est un fichier dit "par défaut" quand il n'y a pas de fichier indiqué )
+![Capture d'écran 2024-12-18 232530](https://github.com/user-attachments/assets/2d1d77b6-5d69-4987-a491-9a7ec2f0a18d)
+
+Donc on voit par cette ligne du fichier de configuration que le fichier www-woodytoys-lab.conf est configuré pour utiliser un répertoire HTML inexistant. Le serveur ne peut donc pas localiser la page demandée et génère une erreur 404.
+
 ### Proposition de solutions 
+ 
+La solution : 
+
+- Supprimer cette ligne" DirectoryIndex home.html", ou 
+- Remplacer home.html par index.html
+
+links http://www.woodytoys.lab : 
+
+![Capture d'écran 2024-12-18 223952](https://github.com/user-attachments/assets/fae48d88-db8f-4987-a8c8-62720ec02596)
+
+links http://blog.woodytoys.lab : 
+![Capture d'écran 2024-12-18 224336](https://github.com/user-attachments/assets/601407d0-ffbd-4853-be10-ccd4a7f63c9e)
+
+
+### PS :  Configuration en début de troubleshooting : 
+
+mkdir /etc/apache2/mods-enabled
+mkdir /etc/apache2/sites-enabled
+a2enmod mpm_prefork
+a2enmod authz_core
+a2enmod dir
+a2enmod mime
+
+
