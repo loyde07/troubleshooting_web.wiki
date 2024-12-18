@@ -49,12 +49,11 @@ On remarque également que le répertoire "mods-enabled" manquent. Celui-ci cont
 
 La solution : 
 
-- Créer les deux répertoires manquants (mods-enabled et sites-enabled) et les activer : 
+- Créer les deux répertoires manquants (mods-enabled et sites-enabled) et les activer (activation via a2enmod mpm_prefork, a2enmod authz_core, a2enmod dir, a2enmod mime) : 
 
 ![Capture d'écran 2024-12-18 205310](https://github.com/user-attachments/assets/e1ae12bc-573e-44c3-bafe-2985eb77854b)
 
-- Vérifier la configuration et activer les virtual host de www et blog. 
-
+- Vérifier la configuration et activer les virtual host de www et blog (activation via a2ensite www-woodytoys-lab et a2ensite blog-woodytoys-lab) : 
 ![Capture d'écran 2024-12-18 205601](https://github.com/user-attachments/assets/0a6e7986-03c6-4b5c-8b31-5914cd3932c7)
 
 => On a active les sites via la commande "2ensite". On remarque donc que tout est ok. Cela dit, on voit que le  le virtual host du site blog est en écoute sur le port 8000. 
@@ -76,3 +75,10 @@ Peu importe le choix, le résultat sera le même :
 ![Capture d'écran 2024-12-18 210220](https://github.com/user-attachments/assets/3d936d08-c2ee-4e52-889e-2f4449287ee6)
 
 => On remarque donc que le problème est résolu ! 
+
+
+
+
+
+## Situation 2 : 
+
