@@ -17,7 +17,7 @@ Les requêtes faites par le client via la commande "links" ne sont pas acceptés
 
 ![Capture d'écran 2024-12-18 202450](https://github.com/user-attachments/assets/7ed8825d-e02f-4ad2-9c77-e5c5ed1b6701)
 
-### Collecte des symptômes : 
+### Collecte des symptômes 
 
 Lorsque l'on va dans le serveur web pour démarrer le service, celui ci indique une erreur : 
 ![Capture d'écran 2024-12-18 202014](https://github.com/user-attachments/assets/9d37f0a1-1544-4c93-ba96-24588de153df)
@@ -45,7 +45,7 @@ On remarque également que le répertoire "mods-enabled" manquent. Celui-ci cont
 ![Capture d'écran 2024-12-18 204912](https://github.com/user-attachments/assets/9df23fd1-da4b-4dca-8be1-14845efcfd41)
 
 
-### Proposition de solutions : 
+### Proposition de solutions 
 
 La solution : 
 
@@ -82,3 +82,12 @@ Peu importe le choix, le résultat sera le même :
 
 ## Situation 2 : 
 
+
+
+### Identification de l'erreur 
+
+### Collecte des symptômes 
+
+### Description du problème
+
+### Proposition de solutions 
