@@ -2,6 +2,11 @@ Mayala-Luneko Loyde
 Date : 18/12/2024 
 Classe : 2TL1
 
+Amory Hippolyte
+Date : 18/12/2024
+Classe : 2TM1
+
+
 # TROUBLESHOOTING WEB 
 
 ## Situation 1
